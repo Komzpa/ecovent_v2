@@ -85,6 +85,9 @@ _KNOWN_VARIANT_FIRMWARE_UNSUPPORTED_OPTIONAL_PARAMS = {
     # TwinFresh Atmo old / VENTO inHome old explicitly reject the same optional
     # preset-speed and filter-timer rows on firmware 1.0 2023-12-03.
     ("vento", 0x1A00, "1.0 2023-12-03"): _VENTO_EXPERT_SPEED_FILTER_OPTION_ROWS,
+    # Issue #145: VENTS TwinFresh Expert RW1-50 (V2.0) on firmware 0.3
+    # 2019-01-04 explicitly rejects optional filter_timer_setpoint (0x0063).
+    ("vento", 0x0300, "0.3 2019-01-04"): frozenset({0x0063}),
     ("vento", 0x0300, "0.4 2019-12-20"): _VENTO_EXPERT_SPEED_FILTER_OPTION_ROWS,
     ("vento", 0x0300, "0.6 2021-05-17"): frozenset({0x0063}),
     # Issue #118: a 0x0300 device whose firmware is not yet reported still
@@ -132,6 +135,11 @@ _KNOWN_VARIANT_FIRMWARE_UNSUPPORTED_OPTIONAL_PARAMS = {
         0x0600,
         "2.2 2022-06-16",
     ): _EXTRACT_FAN_SMART_WIFI_UNSUPPORTED_OPTIONAL_ROWS,
+    # Issue #144: Freshbox 100 WiFi / Micra 100 WiFi (0x0200) on firmware
+    # 1.1 2022-11-01 without reheater regulation explicitly rejects optional
+    # temperature_setpoint (0x0018) and heater_state (0x0068). Keep extra
+    # rejections and unmapped firmwares reportable.
+    ("freshbox", 0x0200, "1.1 2022-11-01"): frozenset({0x0018, 0x0068}),
 }
 
 
